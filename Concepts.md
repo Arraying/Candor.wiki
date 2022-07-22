@@ -1,5 +1,3 @@
-# Concepts
-
 ## Pipelines
 
 A pipeline represents some form of automation.
