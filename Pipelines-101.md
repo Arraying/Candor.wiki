@@ -1,5 +1,3 @@
-# Pipelines 101
-
 This guide showcases how to create a simple pipeline plan - learn by doing.
 The goal is to make a pipeline that will compile a Maven project, and upload the `.jar` to persistent storage.
 
