@@ -7,7 +7,7 @@ First, create the pipeline through the CLI:
 ```
 pipeline add tutorial
 ```
-Now, set it to public (permissions are explained in [Pipelines 201](PipelinesAdvanced):
+Now, set it to public (permissions are explained in [Pipelines 201](Pipelines-201):
 ```
 pipeline pub tutorial true
 ```
