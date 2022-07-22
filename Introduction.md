@@ -1,5 +1,3 @@
-# Introduction
-
 Candor is a CI server which emphasises **Docker** containerisation, and with that: simplicity and elegance.
 
 ## Motivation
