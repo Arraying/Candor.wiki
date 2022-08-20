@@ -32,11 +32,11 @@ Similar to the `script` array, an array of environment variables can be provided
     "name": "Echo",
     "image": "alpine",
     "environment": ["FOO=BAR", "BAZ"],
-    "script": ["echo \"${BAR} ${BAZ}\""]
+    "script": ["echo \"${FOO} ${BAZ}\""]
   }]
 }
 ```
-In this example, it will print `FOO BAZ`. 
+In this example, it will print `BAR BAZ`. 
 
 Environment variables will split at the first `=`.
 If this is not provided or nothing comes after it, the value will default to the key as shown in the example above.
