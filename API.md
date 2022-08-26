@@ -49,9 +49,9 @@ Triggers the pipeline associated with that token. Returns `400` if the pipeline 
 Gets the log associated with the given pipeline ID and run ID. Returns `200` and the log, or `404` if it was not found.
 `runId` can be set to `last` to refer to the run that was started last.
 
-### `GET /api/runs/:pipelineID/:runID/archive`
+### `GET /api/runs/:pipelineID/:runID/archive?file=filename`
 
-Gets the archive associated with the given pipeline ID and run ID. Returns `200` and the archive file, or `404` if it was not found.
+Gets the archived file associated with the given pipeline ID and run ID. Requires a URI component encoded file name. Returns `200` and the archived file `400` if no file was specified, or `404` if it was not found.
 `runId` can be set to `last` to refer to the run that was started last.
 
 # Runner
