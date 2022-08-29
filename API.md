@@ -49,9 +49,9 @@ Triggers the pipeline associated with that token. Returns `400` if the pipeline 
 Gets the log associated with the given pipeline ID and run ID. Returns `200` and the log, or `404` if it was not found.
 `runId` can be set to `last` to refer to the run that was started last.
 
-### `GET /api/runs/:pipelineID/:runID/archive?file=filename`
+### `GET /api/runs/:pipelineID/:runID/archive?file=filename&mode=mode`
 
-Gets the archived file associated with the given pipeline ID and run ID. Requires a URI component encoded file name. Returns `200` and the archived file `400` if no file was specified, or `404` if it was not found.
+Gets the archived file associated with the given pipeline ID and run ID. Requires a URI component encoded file name. Similarly, two modes are supported. `stream` returns the resource as a stream (best performance) and should be preferred. `file` transfers the entire file and adds significant overhead, but is required e.g. for browser downloads. Returns `200` and the archived file `400` if no file was specified, or `404` if it was not found.
 `runId` can be set to `last` to refer to the run that was started last.
 
 # Runner
