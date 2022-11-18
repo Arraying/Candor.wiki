@@ -84,10 +84,25 @@ To detach, the default Docker detach sequence can be used: `CTRL-p` followed by 
 To enable archiving, please provide the `S3_*` environment variables outlined in the [Configuration](Configuration) page.
 These need to be provided to both the runner and dashboard.
 
-A quick one-purpose S3 server can be created with [cloudserver](https://github.com/scality/cloudserver):
+A quick one-purpose S3 server can be created with [Cloudserver](https://github.com/scality/cloudserver):
 ```bash
-# Under construction.
+# Download a working config to the current working directory.
+curl https://gist.githubusercontent.com/Arraying/3c81d77939b3b1a9f36813a38342e5e3/raw -o candor_cloudserver_config.json
+# Run the server.
+docker run -d --name candor-s3 \
+  -v $(pwd)/candor_cloudserver_config.json:/usr/src/app/config.json \
+  -e S3DATA=multiple \
+  -e S3BACKEND=file \
+  -e SCALITY_ACCESS_KEY_ID=username \
+  -e SCALITY_SECRET_ACCESS_KEY=password \
+  --net candor-net \
+  zenko/cloudserver
 ```
+
+The config of Cloudserver dictates that the hostname should specify a region, hence the custom config.
+Since this guide uses the custom network, the hostname will be `candor-s3` as per the container name.
+Consequently, the config specifies `candor-s3` to map to `eu-west-1`. 
+Unless you know what you are doing, with Cloudserver, the container name **must** be `candor-s3` and region `eu-west-1`.
 
 ## Configuration
 
