@@ -4,6 +4,27 @@ Candor can be configured with environment variables.
 
 **Under construction.**
 
+### Service
+
+| Name | Default value | Description | Notes |
+| --- | --- | --- | --- |
+| `DASHBOARD_ORIGIN` | | The origin to allow CORS (set this to the base URL of your public dashboard). | |
+| `DASHBOARD_COOKIE_SECRET` | `legends never die` | The secret used to encrypt cookies, make sure this is **long and secure** and not the default. | |
+| `DASHBOARD_PORT` | `3000` | The port of the dashboard. | When using Docker image: set to default value and **cannot** be changed. |
+| `DASHBOARD_PUBLIC` | | Where the built frontend of the runner is located. | When using Docker image: set to `/opt/dashboard/public` and **cannot** be changed. |
+| `DASHBOARD_LOGS` | `.` | The directory where the dashboard logs will be stored. | When using Docker image: set to `/var/log/candor/` and **cannot** be changed. |
+| `RUNNER_TOKEN` | | The secret token to communicate with the dashboard; required. | |
+
+### Database
+
+| Name | Default value | Description |
+| --- | --- | --- |
+| `PGHOST` | `localhost` | The PostgreSQL server hostname (excl. port). |
+| `PGPORT` | `5432` | The PostgreSQL server port. |
+| `PGDATABASE` | `candor` | The PostgreSQL database. |
+| `PGUSER` | `candor` | The PostgreSQL user. |
+| `PGPASSWORD` | | The PostgreSQL password for the user. | 
+
 ## Runner
 
 ### Docker Socket
@@ -11,7 +32,7 @@ Candor can be configured with environment variables.
 In order to connect to the Docker socket, custom environment variables can be passed.
 These are prefixed with `RUNNER_` such that they do not conflict with programs such as `docker-compose` when stored in a `.env` file.
 
-| Name | Name in container | Default value
+| Name | Name in container | Default value |
 | --- | --- | --- |
 `RUNNER_DOCKER_HOST` | `DOCKER_HOST` | |
 `RUNNER_DOCKER_TLS_VERIFY` | `DOCKER_TLS_VERIFY` | |
@@ -39,7 +60,9 @@ For more information on how the different variables work, refer to the [Docker M
 
 ## S3 Archives
 
-| Name | Default value | Description
+These environment variables must be specified both in the dashboard and runners.
+
+| Name | Default value | Description |
 | --- | --- | --- |
 `S3_BUCKET` | | The S3 Bucket name. |
 `S3_REGION` | `eu-west-1` | The region.
