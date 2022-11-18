@@ -1,24 +1,83 @@
 Candor should be installed with [Docker](https://www.docker.com).
-It is possible to run Candor on baremetal, but this method is not officially supported.
+It is possible to run Candor on baremetal, but this method is not officially supported and only exists for development purposes.
 This guide assumes installation and basic familiarity with Docker.
 
 ## Networking & Security
 
-**Under construction.**
+In terms of networking, this installation guide creates the ecosystem on a single machine.
+Therefore, in order to wire together all components, a common network should be created:
+```bash
+docker network create candor-net
+```
 
-## Dashboard
+This guide will expose the dashboard **locally**, accessible through HTTP on port `3000` (though this can easily be changed). 
+Thus, to serve traffic, the dashboard should be placed behind a reverse proxy and secured with a SSL certificate.
+It is recommended to use [Nginx](https://www.nginx.com/) for a reverse proxy, and [Let's Encrypt](https://letsencrypt.org/) to obtain the SSL certificate.
+[This guide](https://wiki.alpinelinux.org/wiki/Nginx_as_reverse_proxy_with_acme_(letsencrypt)) provides an excellent introduction to Nginx reverse proxies and Let's Encrypt.
 
-**Under construction.**
+## Database
+
+Candor uses PostgreSQL.
+A PostgreSQL server is not bundled with the dashboard or runner and must be set up by the system administrator manually.
+A simple example server installation using the [PostgreSQL Docker image](https://hub.docker.com/_/postgres) (that this guide is directly compatible with) is as follows:
+```bash
+docker container run -d --name candor-database \
+  -e POSTGRES_PASSWORD=example \
+  -e POSTGRES_USER=candor \
+  -v /var/lib/postgresql/data \
+  --net candor-net \
+  postgres
+```
+Please note that this may or may not be production ready.
+In either case, please use a secure password. 
 
 ## Runner
 
+A minimal installation for Linux/macOS:
 ```bash
-docker container run --name runner1 \
+docker container run -d --name candor-runner \
   -e RUNNER_TOKEN=your_super_secret_token \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  -p 127.0.0.1:3001:3001
+  -v $(pwd)/logs:/var/log/candor \
+  --net candor-net \
   arraying/candor-runner
 ```
+
+Note that on Windows, in a **development** environment with Docker Desktop and with the daemon exposed without TLS, replace the socket bind mount with `-e RUNNER_DOCKER_HOST=tcp://host.docker.internal:2375`. This could in theory also be set up with TLS, but requires a few additional caveats and environmental variables. For more information, [see this document](https://docs.docker.com/desktop/networking/#i-want-to-connect-from-a-container-to-a-service-on-the-host).
+
+Furthermore, if this runner is running on a remote machine, ensure to expose its port with `-p` (and set up applicable firewall rules on the host machine).
+Then, specifying the network with `--net` is no longer required. 
+
+## Dashboard
+
+A minimal installation for most operating systems:
+```bash
+docker container run -it --name candor-dashboard \
+  -e DASHBOARD_ORIGIN=http://localhost:3000 \
+  -e DASHBOARD_COOKIE_SECRET=cookiemonster \
+  -e RUNNER_TOKEN=your_super_secret_token \
+  -e PGHOST=candor-database \
+  -e PGPASSWORD=example \
+  -v $(pwd)/logs:/var/log/candor \
+  --net candor-net \
+  -p 127.0.0.1:3000:3000 \
+  arraying/candor-dashboard
+```
+
+This assumes a PostgreSQL database is accessible under the host specified in `PGHOST`.
+The implementation details of this are arbitrary, possibilities range from networking in a PostgreSQL container (as in this guide) to running the container on the host network and using a baremetal PostgreSQL server.
+
+This will start an interactive session with the Candor CLI.
+The runner needs to be registered to the dashboard:
+
+1. Select `New runner`.
+2. Enter the name, for example, `runner`.
+3. Select `http://` as the protocol of the runner. (Note: remote runners should be using HTTPS).
+4. The domain is `candor-runner:3001`.
+5. If everything has been set up correctly, the runner should now be created.
+
+Now, users and pipelines can be set up, or the session can be ended by detaching.
+To detach, the default Docker detach sequence can be used: `CTRL-p` followed by `CTRL-q`.
 
 ## Archiving
 
@@ -36,5 +95,13 @@ This installation provides Candor with the default settings.
 It is important to give the container access to the host machine's Docker, such that it can spin up containers.
 How this is achieved depends on the installation, for more information see the [Configuration](Configuration) page.
 
-More advanced configuration can be found in the [Configuration] page.
+More advanced configuration can be found in the [Configuration](Configuration) page.
 The environment variables provided there need to be specified when creating the runner(s) or dashboard.
+
+## A Note on docker-compose
+
+Although Compose simplifies a lot of things (for example, automatic networking), there are several reasons why docker-compose is not the go-to installation method.
+
+1. One Compose shoe does not fit all: this guide assumes a single dashboard and runner setup, in practice, this may vary.
+2. Database definitions: some may be fond of an included database, others not.
+3. Due to the CLI being interactive, if Compose is by accident started without `-d`, it is not possible to detach. Similarly, attaching and dettaching to the CLI becomes a bit more cumbersome.
