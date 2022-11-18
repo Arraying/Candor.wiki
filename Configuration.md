@@ -23,12 +23,12 @@ For more information on how the different variables work, refer to the [Docker M
 
 ### Service
 
-| Name | Default value | Description |
-| --- | --- | --- |
-`RUNNER_TOKEN` | | The secret token to communicate with the dashboard; required.
-`RUNNER_PORT` | `3001` | The port of the runner.
-`RUNNER_LOGS` | `/var/log/candor/` | The directory in the **runner** container where logs are stored. It is recommended to create a bind mount to this to persist logs.
-`RUNNER_SHARED` | | A directory on the **host** that, when provided, gets read-only mounted to `/srv/candor/` in the **stage** container. This can be used to e.g. provide SSH keys.
+| Name | Default value | Description | Notes |
+| --- | --- | --- | --- |
+`RUNNER_TOKEN` | | The secret token to communicate with the dashboard; required. | |
+`RUNNER_PORT` | `3001` | The port of the runner. | When using Docker image: set to default value and **cannot** be changed. |
+`RUNNER_LOGS` | `/var/log/candor/` | The directory in the **runner** container where logs are stored. It is recommended to create a bind mount to this to persist logs. | When using Docker image: set to default value and **cannot** be changed. |
+`RUNNER_SHARED` | | A directory on the **host** that, when provided, gets read-only mounted to `/srv/candor/` in the **stage** container. This can be used to e.g. provide SSH keys. | |
 
 ### Stage Containers
 
