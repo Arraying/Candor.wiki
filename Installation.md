@@ -2,6 +2,10 @@ Candor should be installed with [Docker](https://www.docker.com).
 It is possible to run Candor on baremetal, but this method is not officially supported and only exists for development purposes.
 This guide assumes installation and basic familiarity with Docker.
 
+The two first-party Docker images required can be found as follows:
+- [`arraying/candor-dashboard`](https://hub.docker.com/r/arraying/candor-dashboard) for the dashboard.
+- [`arraying/candor-runner`](https://hub.docker.com/r/arraying/candor-runner) for the runner.
+
 ## Networking & Security
 
 In terms of networking, this installation guide creates the ecosystem on a single machine.
