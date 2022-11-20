@@ -6,6 +6,8 @@ The two first-party Docker images required can be found as follows:
 - [`arraying/candor-dashboard`](https://hub.docker.com/r/arraying/candor-dashboard) for the dashboard.
 - [`arraying/candor-runner`](https://hub.docker.com/r/arraying/candor-runner) for the runner.
 
+This installation guide uses **Linux** (the only officially supported production platform) whereby the socket is presumed to be `/var/run/docker.sock`.
+
 ## Networking & Security
 
 In terms of networking, this installation guide creates the ecosystem on a single machine.
@@ -18,6 +20,12 @@ This guide will expose the dashboard **locally**, accessible through HTTP on por
 Thus, to serve traffic, the dashboard should be placed behind a reverse proxy and secured with a SSL certificate.
 It is recommended to use [Nginx](https://www.nginx.com/) for a reverse proxy, and [Let's Encrypt](https://letsencrypt.org/) to obtain the SSL certificate.
 [This guide](https://wiki.alpinelinux.org/wiki/Nginx_as_reverse_proxy_with_acme_(letsencrypt)) provides an excellent introduction to Nginx reverse proxies and Let's Encrypt.
+
+Note that Candor functions by mounting the Docker socket to the runner's container.
+This is done such that the runner is able to spin up containers for each pipeline step.
+However, this essentially gives the runner root access to your machine.
+Consequently, ensure that your runner is never accessible from outside your network (isolated communication with only the dashboard is recommended), and if this is unavoidable, use an extremely secure (read: long) token.
+For more information, see [this post on exposing the socket](https://blog.quarkslab.com/why-is-exposing-the-docker-socket-a-really-bad-idea.html).
 
 ## Database
 
